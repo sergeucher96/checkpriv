@@ -1,0 +1,59 @@
+:root {
+    --tg-bg-color: var(--tg-theme-bg-color, #f0f2f5);
+    --tg-text-color: var(--tg-theme-text-color, #000000);
+    --tg-button-color: var(--tg-theme-button-color, #007aff);
+    --tg-button-text-color: var(--tg-theme-button-text-color, #ffffff);
+    --tg-secondary-bg-color: var(--tg-theme-secondary-bg-color, #ffffff);
+    --tg-hint-color: var(--tg-theme-hint-color, #8e8e93);
+    --green-color: #34C759;
+    --red-color: #FF3B30;
+}
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--tg-bg-color); color: var(--tg-text-color); overscroll-behavior-y: none; -webkit-user-select: none; user-select: none; }
+.hidden { display: none !important; }
+
+/* Общие стили и анимации */
+.screen { display: none; padding: 15px; box-sizing: border-box; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Шапка */
+.app-header { display: flex; align-items: center; margin-bottom: 20px; }
+.app-header h1 { margin: 0; font-size: 34px; font-weight: 700; }
+.screen-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.screen-header h2 { margin: 0 auto; font-size: 17px; font-weight: 600; }
+.back-button, .header-action-button { background: none; border: none; color: var(--tg-button-color); font-size: 17px; cursor: pointer; font-weight: 400; padding: 8px; }
+.header-action-button { font-weight: 600; }
+
+/* Карточка привычки */
+.habit-card { background-color: var(--tg-secondary-bg-color); border-radius: 12px; margin-bottom: 12px; transition: all 0.3s ease; overflow: hidden; }
+.habit-card-main { display: flex; align-items: center; padding: 15px; cursor: pointer; }
+.habit-card-checkbox { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--tg-hint-color); flex-shrink: 0; transition: all 0.2s ease; }
+.habit-card-checkbox.done { background-color: var(--green-color); border-color: var(--green-color); }
+.habit-card-name { flex-grow: 1; margin: 0 15px; font-size: 17px; font-weight: 500; }
+
+/* Содержимое раскрытой карточки */
+.habit-card-details {
+    max-height: 0; /* ГЛАВНАЯ МАГИЯ - ПО УМОЛЧАНИЮ СКРЫТО */
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    padding: 0 15px;
+}
+.habit-card.expanded .habit-card-details {
+    max-height: 500px; /* ГЛАВНАЯ МАГИЯ - РАСКРЫВАЕМ */
+    opacity: 1;
+    padding: 0 15px 15px 15px;
+}
+.details-stats { display: flex; border-top: 1px solid var(--tg-bg-color); padding-top: 15px; margin-bottom: 15px; }
+.stat-item { flex: 1; text-align: center; }
+.stat-value { display: block; font-size: 20px; font-weight: 600; }
+.stat-label { display: block; font-size: 12px; color: var(--tg-hint-color); margin-top: 2px; }
+.calendar-view { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.day-cell { height: 32px; border-radius: 6px; background-color: var(--tg-bg-color); }
+.day-cell.completed { background-color: var(--green-color); }
+
+/* Заглушка, форма и FAB */
+.empty-state { text-align: center; padding: 40px 20px; margin-top: 15vh; }
+.empty-icon { font-size: 50px; margin-bottom: 15px; }
+#edit-form input { width: 100%; padding: 16px; font-size: 17px; border: none; border-radius: 10px; background-color: var(--tg-secondary-bg-color); color: var(--tg-text-color); box-sizing: border-box; margin-bottom: 20px; }
+.delete-button { width: 100%; padding: 16px; font-size: 17px; font-weight: 500; background: none; color: var(--red-color); border: none; margin-top: 10px; cursor: pointer; text-align: center; }
+.fab { position: fixed; z-index: 10; bottom: 20px; right: 20px; width: 56px; height: 56px; background-color: var(--tg-button-color); color: var(--tg-button-text-color); border: none; border-radius: 50%; font-size: 36px; line-height: 54px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer; }

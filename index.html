@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ГЛАВНЫЙ ЭКРАН - ТЕПЕРЬ ОН ЕДИНСТВЕННЫЙ -->
+    <div id="main-screen" class="screen active">
+        <header class="app-header">
+            <h1>Сегодня</h1>
+        </header>
+
+        <div id="habits-list">
+            <!-- JS будет генерировать интерактивные карточки привычек здесь -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">✨</div>
+            <h2>Начните новый путь</h2>
+            <p>Нажмите «+», чтобы добавить вашу первую привычку.</p>
+        </div>
+    </div>
+
+    <!-- ЭКРАН ДОБАВЛЕНИЯ/РЕДАКТИРОВАНИЯ (остается) -->
+    <div id="edit-screen" class="screen">
+        <header class="screen-header">
+            <button id="edit-back-btn" class="back-button">Отмена</button>
+            <h2 id="edit-screen-title">Новая привычка</h2>
+            <button id="save-btn" class="header-action-button">Готово</button>
+        </header>
+        <form id="edit-form">
+            <input type="text" id="habit-name-input" placeholder="Например, Читать 15 минут" required maxlength="40">
+            <button type="button" id="delete-habit-btn" class="delete-button hidden">Удалить привычку</button>
+        </form>
+    </div>
+
+    <!-- Кнопка FAB -->
+    <button id="fab-add-habit" class="fab">+</button>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
